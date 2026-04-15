@@ -1,0 +1,124 @@
+---
+const points = [
+  { time: '2 min', label: 'Bayfront promenade' },
+  { time: '8 min', label: 'Old town & harbour' },
+  { time: '15 min', label: 'International airport' },
+  { time: '25 min', label: 'Coastal nature reserve' },
+];
+---
+
+<section id="location" class="location" aria-label="Location">
+  <div class="location__bg" aria-hidden="true"></div>
+  <div class="location__scrim" aria-hidden="true"></div>
+
+  <div class="location__inner section">
+    <div class="container location__grid">
+      <div>
+        <span class="eyebrow" style="color: #d8b97a;">Location</span>
+        <h2 class="location__title">A protected curve of the western bay.</h2>
+        <p class="location__lede">
+          Set on a quiet headland minutes from the old harbour, Vela Bay One
+          looks west across open water toward the islands beyond.
+        </p>
+      </div>
+
+      <ul class="location__list">
+        {points.map((p) => (
+          <li>
+            <span class="location__time">{p.time}</span>
+            <span class="location__label">{p.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .location {
+    position: relative;
+    color: #fff;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .location__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2400&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  @media (hover: none), (max-width: 900px) {
+    .location__bg { background-attachment: scroll; }
+  }
+
+  .location__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(15,29,42,0.75), rgba(15,29,42,0.6));
+  }
+
+  .location__inner {
+    min-height: 80svh;
+    display: grid;
+    align-items: center;
+  }
+
+  .location__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: end;
+  }
+
+  .location__title {
+    color: #fff;
+    margin-bottom: 1.5rem;
+    max-width: 18ch;
+  }
+
+  .location__lede {
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 44ch;
+  }
+
+  .location__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .location__list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    gap: 1rem;
+  }
+
+  .location__time {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: #d8b97a;
+  }
+
+  .location__label {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    text-align: right;
+  }
+
+  @media (max-width: 820px) {
+    .location__grid { grid-template-columns: 1fr; }
+  }
+</style>

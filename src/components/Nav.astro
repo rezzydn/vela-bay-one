@@ -1,0 +1,99 @@
+---
+const links = [
+  { href: '#residence', label: 'Residence' },
+  { href: '#features', label: 'Features' },
+  { href: '#gallery', label: 'Gallery' },
+  { href: '#location', label: 'Location' },
+  { href: '#enquire', label: 'Enquire' },
+];
+---
+
+<header class="nav">
+  <div class="nav__inner">
+    <a href="#top" class="nav__brand" aria-label="Vela Bay One">
+      <span class="nav__brand-mark">VB</span>
+      <span class="nav__brand-name">Vela Bay One</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        {links.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: 1.25rem var(--pad-x);
+    backdrop-filter: blur(12px);
+    background: rgba(15, 29, 42, 0.25);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .nav__inner {
+    max-width: var(--max-w);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .nav__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #fff;
+  }
+
+  .nav__brand-mark {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+
+  .nav__brand-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .nav__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 2rem;
+  }
+
+  .nav__links a {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: color 200ms ease;
+  }
+
+  .nav__links a:hover {
+    color: #fff;
+  }
+
+  @media (max-width: 720px) {
+    .nav__brand-name,
+    .nav__links {
+      display: none;
+    }
+  }
+</style>

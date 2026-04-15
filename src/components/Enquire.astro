@@ -1,0 +1,121 @@
+---
+---
+
+<section id="enquire" class="enquire section">
+  <div class="container enquire__grid">
+    <div>
+      <span class="eyebrow">Enquire</span>
+      <h2>Register your interest.</h2>
+      <p>
+        A limited release of residences is now open to private enquiry.
+        Please share your details below and a member of our sales team will be
+        in touch with the full brochure and pricing.
+      </p>
+      <p class="enquire__contact">
+        Or speak with us directly:<br />
+        <a href="tel:+10000000000">+1 (000) 000-0000</a><br />
+        <a href="mailto:sales@velabayone.com">sales@velabayone.com</a>
+      </p>
+    </div>
+
+    <form
+      class="enquire__form"
+      name="enquire"
+      method="POST"
+      action="https://formspree.io/f/your-id"
+      novalidate
+    >
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" />
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+      </div>
+      <button class="btn" type="submit">Submit Enquiry</button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .enquire {
+    background: #fff;
+  }
+
+  .enquire__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .enquire__grid h2 {
+    margin-bottom: 1.5rem;
+    max-width: 16ch;
+  }
+
+  .enquire__contact {
+    margin-top: 2rem;
+    color: var(--color-ink);
+    font-size: 0.95rem;
+    line-height: 1.9;
+  }
+
+  .enquire__contact a {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .enquire__form {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .field label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--color-line);
+    background: transparent;
+    padding: 0.75rem 0;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition: border-color 200ms ease;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-bottom-color: var(--color-accent);
+  }
+
+  .enquire__form button {
+    justify-self: start;
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 820px) {
+    .enquire__grid { grid-template-columns: 1fr; }
+  }
+</style>

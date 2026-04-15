@@ -1,0 +1,155 @@
+---
+// Parallax hero — CSS-only via background-attachment: fixed (desktop)
+// with a static fallback for touch devices, plus a foreground translateY
+// driven by IntersectionObserver-free, scroll-linked transform via CSS.
+---
+
+<section id="top" class="hero" role="banner">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <div class="hero__content">
+    <p class="hero__eyebrow">A Limited Bayfront Collection</p>
+    <h1 class="hero__title">
+      Where the<br />
+      <em>tide</em> meets architecture.
+    </h1>
+    <p class="hero__lede">
+      Twenty-four residences poised on the western edge of the bay —
+      a quiet new chapter in waterfront living.
+    </p>
+    <div class="hero__cta">
+      <a class="btn btn--light" href="#residence">Discover the Residence</a>
+      <a class="btn btn--light" href="#enquire">Register Interest</a>
+    </div>
+  </div>
+
+  <a href="#residence" class="hero__scroll" aria-label="Scroll to next section">
+    <span></span>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: end;
+    color: #fff;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2400&q=80');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    will-change: transform;
+  }
+
+  /* Touch / mobile: fixed attachment causes jank — fall back to cover. */
+  @media (hover: none), (max-width: 900px) {
+    .hero__bg {
+      background-attachment: scroll;
+    }
+  }
+
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(15, 29, 42, 0.55) 0%, rgba(15, 29, 42, 0.15) 35%, rgba(15, 29, 42, 0.85) 100%);
+  }
+
+  .hero__content {
+    max-width: var(--max-w);
+    margin-inline: auto;
+    width: 100%;
+    padding: 8rem var(--pad-x) 7rem;
+    animation: rise 1.2s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  }
+
+  .hero__eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero__title {
+    font-family: var(--font-display);
+    font-weight: 300;
+    color: #fff;
+    margin: 0 0 1.5rem;
+    max-width: 14ch;
+  }
+
+  .hero__title em {
+    font-style: italic;
+    color: #d8b97a;
+  }
+
+  .hero__lede {
+    max-width: 42ch;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    margin-bottom: 2.5rem;
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .hero__scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.4);
+    overflow: hidden;
+  }
+
+  .hero__scroll span {
+    display: block;
+    width: 1px;
+    height: 35px;
+    background: #fff;
+    animation: scroll-line 2.4s ease-in-out infinite;
+  }
+
+  @keyframes scroll-line {
+    0% { transform: translateY(-100%); }
+    50% { transform: translateY(0); }
+    100% { transform: translateY(100%); }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__content,
+    .hero__scroll span {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+const features = [
+  {
+    title: 'Floor-to-Ceiling Glass',
+    body: 'Sliding bronze-framed walls open every principal room directly onto the bay, dissolving the line between interior and shore.',
+  },
+  {
+    title: 'Private Mooring',
+    body: 'A residents-only marina offers eight deep-water berths and direct access to the open sea within minutes.',
+  },
+  {
+    title: 'Stone & Oak Interiors',
+    body: 'Honed Pietra Serena floors, smoked European oak millwork, and brushed bronze fittings. Every surface is honest, tactile, and made to age.',
+  },
+  {
+    title: 'Wellness Pavilion',
+    body: 'A 25-metre lap pool, hammam, and treatment suites set within a quiet garden of native maritime planting.',
+  },
+  {
+    title: 'Concierge Service',
+    body: '24-hour house management — provisioning, charters, housekeeping, travel — discreetly handled.',
+  },
+  {
+    title: 'Sustainable by Design',
+    body: 'Geothermal climate, photovoltaic roofing, and rainwater retention. Certified to the highest international green-building standards.',
+  },
+];
+---
+
+<section id="features" class="features section">
+  <div class="container">
+    <header class="features__header">
+      <span class="eyebrow">Features</span>
+      <h2>Considered, materially honest, quietly indulgent.</h2>
+    </header>
+
+    <ul class="features__grid">
+      {features.map((f) => (
+        <li class="feature">
+          <h3>{f.title}</h3>
+          <p>{f.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .features {
+    background: #fff;
+  }
+
+  .features__header {
+    max-width: 56ch;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .features__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .feature {
+    padding: 2.5rem 1.5rem 2.5rem 0;
+    border-bottom: 1px solid var(--color-line);
+    position: relative;
+  }
+
+  .feature::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -1rem;
+    right: 0;
+    height: 1px;
+    background: transparent;
+  }
+
+  .feature h3 {
+    margin-bottom: 1rem;
+    color: var(--color-ink);
+  }
+
+  .feature p {
+    margin: 0;
+    max-width: 36ch;
+    font-size: 0.98rem;
+  }
+</style>

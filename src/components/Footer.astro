@@ -1,0 +1,63 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="footer__mark">VB</span>
+      <span class="footer__name">Vela Bay One</span>
+    </div>
+    <p class="footer__legal">
+      © {year} Vela Bay One. All renderings indicative. Computer-generated images
+      shown for marketing purposes and do not form part of any contract.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-ink);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 3rem var(--pad-x);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .footer__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .footer__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #fff;
+  }
+
+  .footer__mark {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+  }
+
+  .footer__name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+  }
+
+  .footer__legal {
+    margin: 0;
+    font-size: 0.78rem;
+    max-width: 60ch;
+    color: rgba(255, 255, 255, 0.55);
+  }
+</style>
